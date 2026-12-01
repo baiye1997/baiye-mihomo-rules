@@ -1,6 +1,6 @@
 #########################################
 # Sukka's Ruleset - Domestic Domains
-# Last Updated: 2026-11-13T09:34:28.808Z
+# Last Updated: 2026-11-30T09:44:05.969Z
 # Size: 873
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
@@ -8,9 +8,9 @@
 #
 # This file contains known addresses that are avaliable in the Mainland China.
 #
-# $content-hash-v1$:Ky5E4oRxdTAa_kO7mGfL1dbvAf5Fvjjhg56-03OzGQg$
+# $content-hash-v1$:MEsn4EI9FEljcUZ45C8drnVL9CLeL-BKgjzZdooNko4$
 #########################################
-DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,3.cn
 DOMAIN-SUFFIX,6.cn
 DOMAIN-SUFFIX,t.cn
