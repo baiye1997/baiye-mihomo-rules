@@ -1,14 +1,14 @@
 #########################################
 # Sukka's Ruleset - CDN Domains
-# Last Updated: 2026-11-30T09:44:06.120Z
-# Size: 4697
+# Last Updated: 2026-12-02T05:29:19.412Z
+# Size: 4699
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
 # GitHub: https://github.com/SukkaW/Surge
 #
 # This file contains object storage and static assets CDN domains.
 #
-# $content-hash-v1$:y03ZRhzL6KNyQSWlFU1KZB4zMUE5aJzQDEgYbZ6DV_0$
+# $content-hash-v1$:oRJ2snQEEnZjTx49gMr5LlPUrFZ5Hcwn3ZNtyY7HNcA$
 #########################################
 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 0x0.st
@@ -1893,6 +1893,7 @@ f.convertkit.com
 +.fakestoreapi.com
 fast.appcues.com
 fdn.gsmarena.com
+file-paa.zoom.us
 +.files.bbci.co.uk
 +.files.gitbook.io
 files.stripe.com
@@ -1939,6 +1940,7 @@ images2.vudu.com
 +.img-dpreview.com
 img.adspower.net
 img.badgesize.io
+img.cf.47news.jp
 img.connatix.com
 img.highporn.net
 img.informer.com
