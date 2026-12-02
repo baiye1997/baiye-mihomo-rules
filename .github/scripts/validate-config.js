@@ -45,6 +45,7 @@ function isolatedConfig(text, dir) {
   for (const provider of Object.values(config["proxy-providers"] || {})) {
     delete provider.url;
     delete provider.path;
+    delete provider.header;
     provider.type = "inline";
     provider.payload ||= [{ name: "美国 AI 校验节点 0.5X", type: "socks5", server: "127.0.0.1", port: 9 }];
     provider["health-check"] = { enable: false };

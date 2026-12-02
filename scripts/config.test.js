@@ -46,6 +46,7 @@ test('published providers keep their URLs and prefixes with independent startup 
     Object.values(c['proxy-providers']).forEach((p, index) => {
       assert.deepEqual(p.payload, snapshots[index]);
       assert.equal(p.url, urls[index]);
+      assert.deepEqual(p.header, { 'User-Agent': ['mihomo/1.20.0'] });
       assert.equal(p.proxy, '📥 资源下载');
       if (name.includes('multiple')) {
         assert.equal(p.override['additional-prefix'], names[index]);
@@ -58,21 +59,38 @@ test('published providers keep their URLs and prefixes with independent startup 
   assert.throws(() => applySubscriptions(template, [], urls, names, [snapshots[0], []]), /订阅 2 缺少启动/);
 });
 
-test('VLESS null flow is omitted without changing valid flow or the source snapshot', () => {
+test('VLESS null flow is omitted without changing valid flow, post-quantum REALITY, or the source snapshot', () => {
   const proxies = [
     { name: '日本 WS', type: 'vless', server: '127.0.0.1', port: 443, uuid: '00000000-0000-4000-8000-000000000001', network: 'ws', flow: null },
     { name: '美国 Vision', type: 'vless', server: '127.0.0.1', port: 443, uuid: '00000000-0000-4000-8000-000000000002', tls: true, flow: 'xtls-rprx-vision' },
+    {
+      name: '东京-专线01',
+      type: 'vless',
+      server: '127.0.0.1',
+      port: 443,
+      uuid: '00000000-0000-4000-8000-000000000003',
+      tls: true,
+      servername: 'www.example.com',
+      'client-fingerprint': 'chrome',
+      flow: 'xtls-rprx-vision',
+      'reality-opts': {
+        'public-key': 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+        'short-id': '01234567',
+        'support-x25519mlkem768': true,
+      },
+    },
   ];
   const output = applySubscriptions(template, [], urls, names, [proxies, proxies]);
   const c = validateConfig(output);
   for (const provider of Object.values(c['proxy-providers'])) {
     assert.ok(!Object.hasOwn(provider.payload[0], 'flow'));
     assert.deepEqual(provider.payload[1], proxies[1]);
+    assert.deepEqual(provider.payload[2], proxies[2]);
     const { flow, ...expected } = proxies[0];
     assert.deepEqual(provider.payload[0], expected);
   }
   assert.equal(proxies[0].flow, null);
-  if (process.env.MIHOMO_BIN) validateWithCore(output, 'VLESS null flow');
+  if (process.env.MIHOMO_BIN) validateWithCore(output, 'VLESS null flow + PQ REALITY');
 });
 
 test('subscription node DNS is merged with default public DNS per slot and rejects proxy-pinned entries', () => {
@@ -128,7 +146,7 @@ test('AI_STATIC_PROXY injects relayed dedicated node into AI groups without leak
   assert.equal(aiAuto['expected-status'], 204);
   assert.deepEqual(aiPlatform.proxies.slice(0, 2), ['🛡️ AI 自动优选', '🇺🇸 专属静态住宅 AI']);
   assert.deepEqual(googleGroup.proxies.slice(0, 2), ['🛡️ AI 自动优选', '🇺🇸 专属静态住宅 AI']);
-  assert.deepEqual(relay.proxies, ['🇯🇵 - 择优节点', '🇺🇸 - 择优节点', '🇭🇰 - 择优节点']);
+  assert.deepEqual(relay.proxies, ['🇺🇸 - 择优节点', '🇯🇵 - 择优节点', '🇭🇰 - 择优节点']);
   assert.equal(relay.timeout, 5000);
   assert.equal(relay['max-failed-times'], 3);
   assert.equal(relay['expected-status'], 204);
@@ -203,7 +221,7 @@ test('failed snapshot download stops publication without exposing the subscripti
         return true;
       });
     }
-    assert.deepEqual(agents, Array(5).fill('clash.meta'));
+    assert.deepEqual(agents, Array(5).fill('mihomo/1.20.0'));
   } finally { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }
 });
 
@@ -216,7 +234,7 @@ for (const name of fs.readdirSync('config').filter(n => n.endsWith('.yaml'))) {
     } else {
       assert.equal(Object.values(c['proxy-providers'])[0].override?.['additional-prefix'], undefined);
     }
-    for (const removed of ['neteasemusic_non_ip', 'neteasemusic_ip', 'lan_ip', 'domestic_ip', 'speedtest', 'download_domainset', 'download_non_ip', 'apple_intelligence']) {
+    for (const removed of ['neteasemusic_non_ip', 'neteasemusic_ip', 'lan_ip', 'domestic_ip', 'speedtest', 'download_domainset', 'download_non_ip', 'cdn_domainset', 'cdn_non_ip', 'apple_intelligence']) {
       assert.equal(c['rule-providers'][removed], undefined);
     }
     assert.ok(c.rules.includes('DOMAIN-SUFFIX,push.apple.com,DIRECT'));
@@ -230,6 +248,7 @@ for (const name of fs.readdirSync('config').filter(n => n.endsWith('.yaml'))) {
     assert.ok(c.rules.includes('DOMAIN,translate.google.cn,🚀 节点选择'));
     assert.ok(c.rules.includes('DOMAIN,api.github.com,🚀 节点选择'));
     assert.ok(c.rules.includes('DOMAIN-SUFFIX,cursor.com,🤖 AI 平台'));
+    assert.ok(c.rules.includes('DOMAIN-SUFFIX,cursor-cdn.com,🤖 AI 平台'));
     assert.ok(c.rules.includes('DOMAIN-SUFFIX,claudeusercontent.com,🤖 AI 平台'));
     assert.ok(c.rules.includes('GEOIP,private,DIRECT'));
     assert.ok(c.rules.includes('GEOIP,cn,DIRECT'));
@@ -239,20 +258,30 @@ for (const name of fs.readdirSync('config').filter(n => n.endsWith('.yaml'))) {
     assert.ok(c.dns['nameserver-policy']?.['geosite:private,cn']);
     assert.ok(c.dns['nameserver-policy']?.['geosite:gfw']);
     assert.ok(c.dns['fallback-filter']?.ipcidr?.includes('127.0.0.0/8'));
+    assert.ok(c.dns['fake-ip-filter']?.includes('geosite:cn'));
     assert.equal(c.sniffer.sniff.QUIC, undefined);
     assert.equal(c.tun['endpoint-independent-nat'], true);
     assert.equal(c['proxy-groups'].find(g => g.name === '🤖 AI 平台').proxies[0], '🛡️ AI 自动优选');
     assert.equal(c['proxy-groups'].find(g => g.name === '🔍 谷歌服务').proxies[0], '🛡️ AI 自动优选');
     assert.ok(c.rules.indexOf('GEOSITE,google-cn,🌐 全球直连') < c.rules.indexOf('GEOSITE,google,🔍 谷歌服务'));
+    assert.equal(c['proxy-groups'].find(g => g.name === '🎮 游戏平台').proxies[0], 'DIRECT');
     assert.equal(c['proxy-groups'].find(g => g.name === '🍎 苹果服务').proxies[0], 'DIRECT');
     assert.equal(c['proxy-groups'].find(g => g.name === 'Ⓜ️ 微软服务').proxies[0], 'DIRECT');
     const smartGroup = c['proxy-groups'].find(g => g.name === '♻️ 智能选择');
     const manualGroup = c['proxy-groups'].find(g => g.name === '👆 手动选择');
     const aiAutoGroup = c['proxy-groups'].find(g => g.name === '🛡️ AI 自动优选');
+    assert.equal(smartGroup.interval, 120);
     assert.equal(smartGroup.timeout, 3000);
+    assert.equal(smartGroup['max-failed-times'], 2);
     assert.equal(smartGroup['expected-status'], 204);
     assert.equal(smartGroup.proxies, undefined);
     assert.equal(smartGroup['empty-fallback'], 'REJECT');
+    const jpGroup = c['proxy-groups'].find(g => g.name === '🇯🇵 - 择优节点');
+    const aiManualGroup = c['proxy-groups'].find(g => g.name === '🧠 AI 手动节点');
+    assert.match(jpGroup.filter, /东京\|大阪/);
+    assert.match(jpGroup.filter, /Tokyo\|Osaka/);
+    assert.match(aiManualGroup.filter, /东京\|大阪/);
+    assert.match(aiManualGroup.filter, /Tokyo\|Osaka/);
     assert.equal(aiAutoGroup.timeout, 5000);
     assert.equal(aiAutoGroup['max-failed-times'], 3);
     assert.equal(aiAutoGroup['expected-status'], 204);
@@ -269,9 +298,6 @@ for (const name of fs.readdirSync('config').filter(n => n.endsWith('.yaml'))) {
     assert.ok(!c['proxy-groups'].some(g => g.name === '☁️ OneDrive' || g.name === '🎵 Spotify'));
     for (const g of c['proxy-groups'].filter(g => g['include-all-providers'] && !g.proxies?.length)) assert.equal(g['empty-fallback'], 'REJECT');
     assert.ok(!c['proxy-groups'].some(g => g.name.includes('低倍率')));
-    for (const key of ['cdn_domainset', 'cdn_non_ip']) {
-      if (c['rule-providers'][key]) assert.ok(c.rules.includes(`RULE-SET,${key},🚀 节点选择`));
-    }
     if (process.env.MIHOMO_BIN) validateWithCore(output, name);
     if (name.includes('single')) {
       const mini = deriveMini(output);

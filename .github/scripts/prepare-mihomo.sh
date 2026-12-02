@@ -2,8 +2,8 @@
 set -euo pipefail
 mkdir -p "$RUNNER_TEMP/mihomo-check"
 cd "$RUNNER_TEMP/mihomo-check"
-curl -fSL --retry 2 --max-time 120 -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.29/mihomo-linux-amd64-compatible-v1.19.29.gz
-echo "5612e698e96c8b8ad15abc4c0a4f098eba9234354b4f248cb97f2528e215b094  mihomo.gz" | sha256sum -c -
+curl -fSL --retry 2 --max-time 120 -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-compatible-v1.19.34.gz
+echo "2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06  mihomo.gz" | sha256sum -c -
 gzip -d mihomo.gz
 chmod +x mihomo
 curl -fSL --retry 2 --max-time 120 -o geoip.dat https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip-lite.dat

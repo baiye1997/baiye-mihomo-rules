@@ -1,10 +1,6 @@
 # ===== 游戏 =====
 https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Game/Game.yaml rules/yaml/Game.yaml
 
-# ===== 常见静态 CDN =====
-https://ruleset.skk.moe/Clash/domainset/cdn.txt rules/domainset/cdn.txt
-https://ruleset.skk.moe/Clash/non_ip/cdn.txt rules/non_ip/cdn.txt
-
 # ===== 流媒体 =====
 https://ruleset.skk.moe/Clash/non_ip/stream.txt rules/non_ip/stream.txt
 https://ruleset.skk.moe/Clash/ip/stream.txt rules/ip/stream.txt

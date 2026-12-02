@@ -173,7 +173,7 @@ function detectRequiredSlots(templates) {
 function httpsText(url, redirects = 3) {
   return new Promise((resolve, reject) => {
     const req = (new URL(url).protocol === "http:" ? http : https).get(url, {
-      headers: { "User-Agent": "clash.meta" },
+      headers: { "User-Agent": "mihomo/1.20.0" },
       timeout: 20000,
     }, res => {
       if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location && redirects > 0) {
@@ -257,6 +257,7 @@ function applySubscriptions(
       throw new Error(`订阅 ${index + 1} 缺失或 URL 无效`);
     }
     doc.setIn(["proxy-providers", key, "url"], url);
+    doc.setIn(["proxy-providers", key, "header"], { "User-Agent": ["mihomo/1.20.0"] });
     if (provider.override?.["additional-prefix"]) {
       doc.setIn(["proxy-providers", key, "override", "additional-prefix"], names[index] || `[Sub${index + 1}]`);
     }
@@ -317,7 +318,7 @@ function applySubscriptions(
         "max-failed-times": 3,
         "expected-status": 204,
         hidden: true,
-        proxies: ["🇯🇵 - 择优节点", "🇺🇸 - 择优节点", "🇭🇰 - 择优节点"],
+        proxies: ["🇺🇸 - 择优节点", "🇯🇵 - 择优节点", "🇭🇰 - 择优节点"],
       };
       const proxyGroupsNode = doc.getIn(["proxy-groups"]);
       proxyGroupsNode.add(doc.createNode(relayGroup));

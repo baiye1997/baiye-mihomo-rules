@@ -57,7 +57,7 @@ async function runConfig(name, nodes, check, mini = false, cold = false) {
     }
     // Preserve production intervals/laziness so startup fallback is not masked by accelerated probes.
     for (const g of c['proxy-groups']) if (g.url) g.url = probe;
-    const domains = ['chatgpt.com', 'api.anthropic.com', 'gemini.google.com', 'cursor.com', 'sandbox.claudeusercontent.com', 'accounts.google.com', 'mail.google.com', 'payments.google.com', 'www.google.com', 'translate.googleapis.com', 'translate.google.com', 'translate.google.cn', 'api.github.com', 'www.youtube.com', 'push.apple.com', 'dl.steam.clngaa.com', 'steamchina.com','cn.apple.com','gs-loc-cn.apple.com','dl.wechat.com','mirrors.aliyun.com','cdnstatic.tencentcs.com','api.bytedapm.com'];
+    const domains = ['chatgpt.com', 'persistent.oaistatic.com', 'cdn.openai.com', 'api.anthropic.com', 'gemini.google.com', 'cursor.com', 'downloads.cursor-cdn.com', 'sandbox.claudeusercontent.com', 'accounts.google.com', 'mail.google.com', 'payments.google.com', 'www.google.com', 'translate.googleapis.com', 'translate.google.com', 'translate.google.cn', 'api.github.com', 'www.youtube.com', 'push.apple.com', 'dl.steam.clngaa.com', 'steamchina.com','cn.apple.com','gs-loc-cn.apple.com','dl.wechat.com','mirrors.aliyun.com','cdnstatic.tencentcs.com','api.bytedapm.com'];
     c.hosts = Object.fromEntries(domains.map(domain => [domain, '127.0.0.1']));
     const file = path.join(dir, 'config.json'); fs.writeFileSync(file, JSON.stringify(c));
     let logs = '';
@@ -107,7 +107,7 @@ async function runConfig(name, nodes, check, mini = false, cold = false) {
 }
 
 const extraAiNames = ['🇻🇳 越南原生', '🇲🇾Malaysia 01', '🇦🇺Australia 01', '🇮🇩 印度尼西亚', '🇮🇳India 01', '🇫🇷 法国原生', '🇬🇧 英国原生', '🇩🇪 德国原生', '🇪🇸 西班牙原生', '🇳🇱 Netherlands 01', '🇹🇷 土耳其原生', '🇨🇦 加拿大', '🇮🇹Italy 01', '🇺🇦 乌克兰', '🇵🇹 葡萄牙', '🇿🇦 南非', '🇲🇽México 01', '🇧🇷Brazil 01', '🇹🇭Thailand 01'];
-const normal = ['美国正常', '美国低倍率 0.5X', '日本原生x15', '韩国 AI专用', '台湾正常', '🇺🇸 Ashland AI', '🇳🇱 Netherlands 01', 'LAN', '香港普通', '🇭🇰 下载专用01x3', '🇺🇸 下载专用USx3', '🇯🇵 下载专用03x3', '🇭🇰 下载专用04x3', '美国 3X', '美国x30', '美国13x', '🇺🇸United States 01', '🇨🇳Taiwan 01', '🇸🇬Singapore 01', '🇯🇵Japan 01', '🇺🇸 美国A1|国际优化', '🇰🇷 韩国原生', '剩余流量：1000 GB', '距离下次重置剩余：30 天', '套餐到期：2026-12-04', '官网：极速云导航.com'];
+const normal = ['美国正常', '美国低倍率 0.5X', '日本原生x15', '东京-专线01', '东京-家庭宽带01', '硅谷-专线01', '韩国01', '韩国 AI专用', '台湾正常', '🇺🇸 Ashland AI', '🇳🇱 Netherlands 01', 'LAN', '香港普通', '🇭🇰 下载专用01x3', '🇺🇸 下载专用USx3', '🇯🇵 下载专用03x3', '🇭🇰 下载专用04x3', '美国 3X', '美国x30', '美国13x', '🇺🇸United States 01', '🇨🇳Taiwan 01', '🇸🇬Singapore 01', '🇯🇵Japan 01', '🇺🇸 美国A1|国际优化', '🇰🇷 韩国原生', '剩余流量：1000 GB', '距离下次重置剩余：30 天', '套餐到期：2026-12-04', '官网：极速云导航.com'];
 normal.push(...extraAiNames.filter(n => !normal.includes(n)), '俄罗斯普通', '未知地区普通', '香港 AI专用', '🇭🇰 ChatGPT', 'Hong Kong Claude', 'HK AI', 'HKG Gemini');
 for (const name of fs.readdirSync('config').filter(n => n.endsWith('.yaml'))) {
   test(`${name}: core routing and subscription name filters`, { skip: !enabled, timeout: 30000 }, async () => {
@@ -119,9 +119,13 @@ for (const name of fs.readdirSync('config').filter(n => n.endsWith('.yaml'))) {
       assert.ok(ai.some(n => n.includes('Ashland')));
       assert.ok(ai.some(n => n.includes('台湾')));
       const prefix = name.includes('multiple') ? '[天照]' : '';
-      for (const nodeName of ['🇺🇸United States 01', '🇨🇳Taiwan 01', '🇸🇬Singapore 01', '🇯🇵Japan 01', '🇺🇸 美国A1|国际优化']) {
+      for (const nodeName of ['🇺🇸United States 01', '🇨🇳Taiwan 01', '🇸🇬Singapore 01', '🇯🇵Japan 01', '🇺🇸 美国A1|国际优化', '东京-专线01', '东京-家庭宽带01', '硅谷-专线01', '韩国01']) {
         assert.ok(ai.includes(prefix + nodeName), nodeName);
       }
+      assert.ok(groups['🇯🇵 - 择优节点'].all.includes(prefix + '东京-专线01'));
+      assert.ok(groups['🇯🇵 - 择优节点'].all.includes(prefix + '东京-家庭宽带01'));
+      assert.ok(groups['🇺🇸 - 择优节点'].all.includes(prefix + '硅谷-专线01'));
+      assert.ok(groups['🇰🇷 - 择优节点'].all.includes(prefix + '韩国01'));
       assert.ok(!groups['👆 手动选择'].all.some(n => /剩余|到期|官网/.test(n)));
       assert.ok(ai.some(n => n.includes('韩国原生')));
       assert.ok(ai.some(n => n.includes('日本原生x15')));
@@ -136,12 +140,12 @@ for (const name of fs.readdirSync('config').filter(n => n.endsWith('.yaml'))) {
         if (groups['👆 手动选择'].all.includes(nodeName)) assert.ok(groups['♻️ 智能选择'].all.includes(nodeName));
       }
 
-      for (const domain of ['chatgpt.com','api.anthropic.com','gemini.google.com','cursor.com','sandbox.claudeusercontent.com','accounts.google.com','mail.google.com','payments.google.com','www.google.com','translate.googleapis.com','translate.google.com','translate.google.cn','api.github.com','www.youtube.com','push.apple.com','dl.steam.clngaa.com','steamchina.com','cn.apple.com','gs-loc-cn.apple.com','dl.wechat.com','mirrors.aliyun.com','cdnstatic.tencentcs.com','api.bytedapm.com']) await connect(domain);
+      for (const domain of ['chatgpt.com','persistent.oaistatic.com','cdn.openai.com','api.anthropic.com','gemini.google.com','cursor.com','downloads.cursor-cdn.com','sandbox.claudeusercontent.com','accounts.google.com','mail.google.com','payments.google.com','www.google.com','translate.googleapis.com','translate.google.com','translate.google.cn','api.github.com','www.youtube.com','push.apple.com','dl.steam.clngaa.com','steamchina.com','cn.apple.com','gs-loc-cn.apple.com','dl.wechat.com','mirrors.aliyun.com','cdnstatic.tencentcs.com','api.bytedapm.com']) await connect(domain);
       const output = logs();
       // Preserve the upstream Apple Service -> Apple CN order; routing is a policy choice.
       assert.ok(output.split('\n').some(l => l.includes('--> cn.apple.com:') && l.includes('🍎 苹果服务')), output);
       assert.ok(output.split('\n').some(l => l.includes('--> gs-loc-cn.apple.com:') && l.includes('DIRECT')), output);
-      for (const domain of ['chatgpt.com','api.anthropic.com','gemini.google.com','cursor.com','sandbox.claudeusercontent.com']) assert.ok(output.split('\n').some(l => l.includes(`--> ${domain}:`) && l.includes('🤖 AI 平台')), domain + '\n' + output);
+      for (const domain of ['chatgpt.com','persistent.oaistatic.com','cdn.openai.com','api.anthropic.com','gemini.google.com','cursor.com','downloads.cursor-cdn.com','sandbox.claudeusercontent.com']) assert.ok(output.split('\n').some(l => l.includes(`--> ${domain}:`) && l.includes('🤖 AI 平台')), domain + '\n' + output);
       for (const domain of ['accounts.google.com','mail.google.com','payments.google.com','www.google.com']) assert.ok(output.split('\n').some(l => l.includes(`--> ${domain}:`) && l.includes('🔍 谷歌服务')), domain + '\n' + output);
       for (const domain of ['translate.googleapis.com','translate.google.com','translate.google.cn','api.github.com']) assert.ok(output.split('\n').some(l => l.includes(`--> ${domain}:`) && l.includes('🚀 节点选择')), domain + '\n' + output);
       assert.ok(output.split('\n').some(l => l.includes('--> www.youtube.com:') && l.includes('📺 视频媒体')), output);

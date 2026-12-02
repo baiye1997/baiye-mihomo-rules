@@ -89,6 +89,7 @@ dns:
   fake-ip-filter:
     - rule-set:fake-ip
     - geosite:private
+    - geosite:cn
     - geosite:connectivity-check
     - "+.miwifi.com"
     - "+.mijia.tech"
@@ -128,28 +129,27 @@ geox-url:
   geosite: "https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat"
 
 # ======================= 策略组锚点 =======================
-tmpl: &tmpl {url: *url, interval: 300, lazy: true, timeout: 3000, disable-udp: false, max-failed-times: 3, expected-status: 204, hidden: true, include-all-providers: true, empty-fallback: REJECT, exclude-filter: "(?i)(DIRECT|直接连接|官网|订阅|流量|到期|套餐|客服|群|邀请|网址|剩余|过期|(?:^|[^A-Za-z])LAN(?:$|[^A-Za-z])|(?:^|[^0-9.])5x(?:$|[^0-9])|x15(?:$|[^0-9.]))"}
+tmpl: &tmpl {url: *url, interval: 120, lazy: true, timeout: 3000, disable-udp: false, max-failed-times: 2, expected-status: 204, hidden: true, include-all-providers: true, empty-fallback: REJECT, exclude-filter: "(?i)(DIRECT|直接连接|官网|订阅|流量|到期|套餐|客服|群|邀请|网址|剩余|过期|(?:^|[^A-Za-z])LAN(?:$|[^A-Za-z])|(?:^|[^0-9.])5x(?:$|[^0-9])|x15(?:$|[^0-9.]))"}
 sel:  &sel  {type: select, url: "https://www.gstatic.com/generate_204?ui=1", disable-udp: false, hidden: false, include-all-providers: true, empty-fallback: REJECT, exclude-filter: "(?i)(DIRECT|直接连接|官网|订阅|流量|到期|套餐|客服|群|邀请|网址|剩余|过期|(?:^|[^A-Za-z])LAN(?:$|[^A-Za-z]))"}
 test: &test {type: url-test, <<: *tmpl, tolerance: 50}
 fall: &fall {type: fallback, <<: *tmpl}
 
 entr: &entr {type: select, proxies: ["♻️ 智能选择","👆 手动选择","DIRECT"]}
-app:  &app  {type: select, proxies: ["♻️ 智能选择","👆 手动选择","DIRECT","🇭🇰 - 择优节点","🇨🇳 - 择优节点","🇯🇵 - 择优节点","🇰🇷 - 择优节点","🇸🇬 - 择优节点","🇺🇸 - 择优节点"]}
 aiapp: &aiapp {type: select, proxies: ["🛡️ AI 自动优选","🧠 AI 手动节点","👆 手动选择"]}
 ggl:  &ggl  {type: select, proxies: ["🛡️ AI 自动优选","♻️ 智能选择","👆 手动选择","🇺🇸 - 择优节点","🇯🇵 - 择优节点","🇸🇬 - 择优节点","🇭🇰 - 择优节点"]}
-drc:  &drc  {type: select, proxies: ["DIRECT","♻️ 智能选择","👆 手动选择","🇭🇰 - 择优节点","🇨🇳 - 择优节点","🇯🇵 - 择优节点","🇸🇬 - 择优节点","🇺🇸 - 择优节点"]}
+drc:  &drc  {type: select, proxies: ["DIRECT","♻️ 智能选择","👆 手动选择","🇭🇰 - 择优节点","🇨🇳 - 择优节点","🇯🇵 - 择优节点","🇰🇷 - 择优节点","🇸🇬 - 择优节点","🇺🇸 - 择优节点"]}
 strm: &strm {type: select, proxies: ["♻️ 智能选择","👆 手动选择","DIRECT","🇭🇰 - 择优节点","🇨🇳 - 择优节点","🇯🇵 - 择优节点","🇰🇷 - 择优节点","🇸🇬 - 择优节点","🇺🇸 - 择优节点","🇭🇰 - 自动回退","🇨🇳 - 自动回退","🇯🇵 - 自动回退","🇸🇬 - 自动回退","🇺🇸 - 自动回退"]}
 tg:   &tg   {type: select, proxies: ["♻️ 智能选择","👆 手动选择","DIRECT","🇸🇬 - 择优节点","🇭🇰 - 择优节点","🇯🇵 - 择优节点","🇺🇸 - 择优节点"]}
 
 hk: &hk '^(?=.*(?i)(港|🇭🇰|Hong|(?:^|[^A-Za-z])(?:HK|HKG)(?:$|[^A-Za-z]))).*$'
 tw: &tw '^(?=.*(?i)(台|台湾|臺|🇹🇼|Taiwan|Taipei|(?:^|[^A-Za-z])(?:TW|TPE|TSA|KHH)(?:$|[^A-Za-z]))).*$'
-jp: &jp '^(?=.*(?i)(日|🇯🇵|Japan|(?:^|[^A-Za-z])(?:JP|NRT|HND|KIX|CTS|FUK)(?:$|[^A-Za-z])))(?!.*尼日利亚).*$'
+jp: &jp '^(?=.*(?i)(日|东京|大阪|🇯🇵|Japan|Tokyo|Osaka|(?:^|[^A-Za-z])(?:JP|NRT|HND|KIX|CTS|FUK)(?:$|[^A-Za-z])))(?!.*尼日利亚).*$'
 kr: &kr '^(?=.*(?i)(韩|🇰🇷|韓|首尔|南朝鲜|Korea|South Korea|(?:^|[^A-Za-z])(?:KR|KOR)(?:$|[^A-Za-z]))).*$'
 sg: &sg '^(?=.*(?i)(坡|🇸🇬|Sing|(?:^|[^A-Za-z])(?:SG|SIN|XSP)(?:$|[^A-Za-z]))).*$'
 us: &us '^(?=.*(?i)(美|🇺🇸|硅谷|Silicon|United States|(?:^|[^A-Za-z])(?:US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD)(?:$|[^A-Za-z]))).*$'
 # AI 候选：硬排除香港，再匹配明确 AI 标签或当前订阅中 OpenAI 支持的地区；名称筛选不代表已验证解锁。
 # 地区依据：https://help.openai.com/en/articles/7947663-chatgpt-supported-countries
-ai: &ai '(?i)^(?!.*(?:香港|🇭🇰|Hong[ -]?Kong|(?:^|[^A-Za-z])(?:HK|HKG)(?:$|[^A-Za-z]))).*(?:韩国|韓國|韓国|首尔|首爾|🇰🇷|South Korea|越南|🇻🇳|Vietnam|马来西亚|馬來西亞|🇲🇾|Malaysia|澳大利亚|澳大利亞|澳洲|🇦🇺|Australia|印度尼西亚|印度尼西亞|印尼|🇮🇩|Indonesia|印度|🇮🇳|India|法国|法國|🇫🇷|France|英国|英國|🇬🇧|United Kingdom|德国|德國|🇩🇪|Germany|西班牙|🇪🇸|Spain|荷兰|荷蘭|🇳🇱|Netherlands|土耳其|🇹🇷|Turkey|Türkiye|加拿大|🇨🇦|Canada|意大利|義大利|🇮🇹|Italy|乌克兰|烏克蘭|🇺🇦|Ukraine|葡萄牙|🇵🇹|Portugal|南非|🇿🇦|South Africa|墨西哥|🇲🇽|M[eé]xico|巴西|🇧🇷|Brazil|泰国|泰國|🇹🇭|Thailand|美国|美國|🇺🇸|硅谷|Silicon|United States|日本|🇯🇵|Japan|新加坡|🇸🇬|Singapore|台湾|臺灣|台北|臺北|🇹🇼|Taiwan|Taipei|(?:^|[^A-Za-z])(?:AI|OpenAI|ChatGPT|Claude|Gemini|KR|KOR|ICN|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|JP|NRT|HND|KIX|CTS|FUK|SG|SIN|XSP|TW|TPE|TSA|KHH)(?:$|[^A-Za-z]))'
+ai: &ai '(?i)^(?!.*(?:香港|🇭🇰|Hong[ -]?Kong|(?:^|[^A-Za-z])(?:HK|HKG)(?:$|[^A-Za-z]))).*(?:韩国|韓國|韓国|首尔|首爾|🇰🇷|South Korea|越南|🇻🇳|Vietnam|马来西亚|馬來西亞|🇲🇾|Malaysia|澳大利亚|澳大利亞|澳洲|🇦🇺|Australia|印度尼西亚|印度尼西亞|印尼|🇮🇩|Indonesia|印度|🇮🇳|India|法国|法國|🇫🇷|France|英国|英國|🇬🇧|United Kingdom|德国|德國|🇩🇪|Germany|西班牙|🇪🇸|Spain|荷兰|荷蘭|🇳🇱|Netherlands|土耳其|🇹🇷|Turkey|Türkiye|加拿大|🇨🇦|Canada|意大利|義大利|🇮🇹|Italy|乌克兰|烏克蘭|🇺🇦|Ukraine|葡萄牙|🇵🇹|Portugal|南非|🇿🇦|South Africa|墨西哥|🇲🇽|M[eé]xico|巴西|🇧🇷|Brazil|泰国|泰國|🇹🇭|Thailand|美国|美國|🇺🇸|硅谷|Silicon|United States|日本|东京|大阪|🇯🇵|Japan|Tokyo|Osaka|新加坡|🇸🇬|Singapore|台湾|臺灣|台北|臺北|🇹🇼|Taiwan|Taipei|(?:^|[^A-Za-z])(?:AI|OpenAI|ChatGPT|Claude|Gemini|KR|KOR|ICN|US|USA|JFK|SJC|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|JP|NRT|HND|KIX|CTS|FUK|SG|SIN|XSP|TW|TPE|TSA|KHH)(?:$|[^A-Za-z]))'
 
 # ======================= 策略组 =======================
 proxy-groups:
@@ -165,7 +165,7 @@ proxy-groups:
   - {name: "🔍 谷歌服务", <<: *ggl, icon: "https://cdn.jsdelivr.net/gh/baiye1997/baiye-mihomo-rules@main/icons/google.png"}
   - {name: "✈️ Telegram", <<: *tg, icon: "https://cdn.jsdelivr.net/gh/baiye1997/baiye-mihomo-rules@main/icons/telegram.png"}
   - {name: "📺 视频媒体", <<: *strm, icon: "https://cdn.jsdelivr.net/gh/baiye1997/baiye-mihomo-rules@main/icons/netflix.png"}
-  - {name: "🎮 游戏平台", <<: *app, icon: "https://cdn.jsdelivr.net/gh/baiye1997/baiye-mihomo-rules@main/icons/game.png"}
+  - {name: "🎮 游戏平台", <<: *drc, icon: "https://cdn.jsdelivr.net/gh/baiye1997/baiye-mihomo-rules@main/icons/game.png"}
   - {name: "Ⓜ️ 微软服务", <<: *drc, icon: "https://cdn.jsdelivr.net/gh/baiye1997/baiye-mihomo-rules@main/icons/microsoft.png"}
   - {name: "🍎 苹果服务", <<: *drc, icon: "https://cdn.jsdelivr.net/gh/baiye1997/baiye-mihomo-rules@main/icons/apple.png"}
   - {name: "🌐 全球直连", <<: *drc, icon: "https://cdn.jsdelivr.net/gh/baiye1997/baiye-mihomo-rules@main/icons/link.png"}
@@ -229,6 +229,7 @@ rules:
   - DOMAIN-SUFFIX,oaiusercontent.com,🤖 AI 平台
   - DOMAIN-SUFFIX,claudeusercontent.com,🤖 AI 平台
   - DOMAIN-SUFFIX,cursor.com,🤖 AI 平台
+  - DOMAIN-SUFFIX,cursor-cdn.com,🤖 AI 平台
   - DOMAIN,api.github.com,🚀 节点选择
   - DOMAIN,translate.googleapis.com,🚀 节点选择
   - DOMAIN,translate-pa.googleapis.com,🚀 节点选择
