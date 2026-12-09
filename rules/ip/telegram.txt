@@ -1,6 +1,6 @@
 #########################################
 # Sukka's Ruleset - Telegram IP CIDR
-# Last Updated: 2026-08-13T14:34:35.340Z
+# Last Updated: 2026-12-08T09:22:59.957Z
 # Size: 15
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
@@ -11,9 +11,9 @@
 # This file contains data from:
 #   - https://core.telegram.org/resources/cidr.txt (last updated: 2021-10-01T16:51:55.000Z)
 #
-# $content-hash-v1$:m4nwfeQVBUEMqFes8QCpK8lYP_bF0GXmWzqjOTXMHZs$
+# $content-hash-v1$:vuh9TG3PerYchpbmy4HkZvqgVVr2IGBudSPAKiFFqY4$
 #########################################
-DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 IP-CIDR,91.105.192.0/23,no-resolve
 IP-CIDR,91.108.4.0/22,no-resolve
 IP-CIDR,91.108.8.0/21,no-resolve
