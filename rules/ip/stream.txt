@@ -1,6 +1,6 @@
 #########################################
 # Sukka's Ruleset - Stream Services IPs: All
-# Last Updated: 2026-11-30T09:44:05.577Z
+# Last Updated: 2026-12-14T09:38:09.359Z
 # Size: 20
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
@@ -30,6 +30,7 @@
 # - HBO Asia
 # - Himalaya FM
 # - Hulu
+# - Hulu Japan
 # - HWTV
 # - iQiYi Global
 # - ITV
@@ -67,7 +68,7 @@
 # - YouTube
 # - YouTube Music
 #
-# $content-hash-v1$:3NDqPj2bLfD4G1cHprfJZZNgtOfhZ0cCBjmlcPHToWs$
+# $content-hash-v1$:P0A0fOAJTg-Ui8Sn0AXqsSDCuUSKqBag7tbEdKTia_w$
 #########################################
 DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 IP-CIDR,23.246.18.0/23,no-resolve
