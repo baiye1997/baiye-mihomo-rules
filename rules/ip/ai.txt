@@ -1,7 +1,7 @@
 #########################################
 # Sukka's Ruleset - AI IP CIDR
-# Last Updated: 2026-12-11T21:59:44.557Z
-# Size: 855
+# Last Updated: 2026-12-17T15:29:00.713Z
+# Size: 854
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
 # GitHub: https://github.com/SukkaW/Surge
@@ -11,9 +11,8 @@
 # This file contains data from:
 #   - https://openai.com/chatgpt-voice.json (last updated: 2026-12-11T18:32:40.905Z)
 #
-# $content-hash-v1$:RPlUKWVSHrnzU-F2nyhFAlmrHGr9XCwpodbCabe0JEs$
+# $content-hash-v1$:FMzjwierd2ZBeyjms4bDBYgXOxjytJJidAYdIhvpmS8$
 #########################################
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 IP-CIDR,4.150.28.152/32,no-resolve
 IP-CIDR,4.150.48.254/32,no-resolve
 IP-CIDR,4.151.50.34/32,no-resolve

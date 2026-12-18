@@ -1,7 +1,7 @@
 #########################################
 # Sukka's Ruleset - Stream Services IPs: All
-# Last Updated: 2026-12-14T09:38:09.359Z
-# Size: 20
+# Last Updated: 2026-12-17T15:29:00.179Z
+# Size: 19
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
 # GitHub: https://github.com/SukkaW/Surge
@@ -68,9 +68,8 @@
 # - YouTube
 # - YouTube Music
 #
-# $content-hash-v1$:P0A0fOAJTg-Ui8Sn0AXqsSDCuUSKqBag7tbEdKTia_w$
+# $content-hash-v1$:GG5mOTV7DUIedXoewqgBNKcVQEHG8umMWZtIEURu-3g$
 #########################################
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 IP-CIDR,23.246.18.0/23,no-resolve
 IP-CIDR,35.186.224.47/32,no-resolve
 IP-CIDR,37.77.184.0/21,no-resolve

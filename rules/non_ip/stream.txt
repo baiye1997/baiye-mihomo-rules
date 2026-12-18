@@ -1,7 +1,7 @@
 #########################################
 # Sukka's Ruleset - Stream Services: All
-# Last Updated: 2026-12-14T09:38:09.358Z
-# Size: 290
+# Last Updated: 2026-12-17T15:29:00.172Z
+# Size: 289
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
 # GitHub: https://github.com/SukkaW/Surge
@@ -68,9 +68,8 @@
 # - YouTube
 # - YouTube Music
 #
-# $content-hash-v1$:nNSvq1VIzETQm40vYesGdsW1P9i-lknYyWkPwyRpl1Y$
+# $content-hash-v1$:JY9LjkPjwKLmhq1OSLJ7DR0sJAQGmitFB0izSJMliFw$
 #########################################
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,iq.com
 DOMAIN-SUFFIX,kfs.io
 DOMAIN-SUFFIX,my5.tv
@@ -332,32 +331,32 @@ DOMAIN,upos-bstar1-mirrorakam.akamaized.net
 DOMAIN-SUFFIX,dca-ll-livedazn-dznlivejp.s.llnwi.net
 DOMAIN,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv
 DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
-DOMAIN-KEYWORD,avoddashs
-DOMAIN-KEYWORD,bbcfmt
-DOMAIN-KEYWORD,uk-live
-DOMAIN-KEYWORD,voddazn
-DOMAIN-KEYWORD,jooxweb-api
-DOMAIN-KEYWORD,nowtv100
-DOMAIN-KEYWORD,rthklive
-DOMAIN-KEYWORD,netflixdnstest
-DOMAIN-KEYWORD,dualstack.apiproxy-
-DOMAIN-KEYWORD,dualstack.ichnaea-web-
-DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
 DOMAIN-KEYWORD,-spotify-com
 DOMAIN-KEYWORD,-tiktokcdn-com
+DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
+DOMAIN-KEYWORD,avoddashs
+DOMAIN-KEYWORD,bbcfmt
+DOMAIN-KEYWORD,dualstack.apiproxy-
+DOMAIN-KEYWORD,dualstack.ichnaea-web-
+DOMAIN-KEYWORD,jooxweb-api
+DOMAIN-KEYWORD,netflixdnstest
+DOMAIN-KEYWORD,nowtv100
+DOMAIN-KEYWORD,rthklive
 DOMAIN-KEYWORD,tvbanywhere
+DOMAIN-KEYWORD,uk-live
+DOMAIN-KEYWORD,voddazn
 PROCESS-NAME,com.amazon.avod.thirdpartyclient
-PROCESS-NAME,tv
-PROCESS-NAME,music
 PROCESS-NAME,com.bstar.intl
+PROCESS-NAME,com.hktve.viutv
 PROCESS-NAME,com.hulu.plus
-PROCESS-NAME,com.tencent.ibg.joox
 PROCESS-NAME,com.linecorp.linetv
 PROCESS-NAME,com.netflix.mediaclient
+PROCESS-NAME,com.tencent.ibg.joox
 PROCESS-NAME,com.twgood.android
-PROCESS-NAME,tv.twitch.android.app
 PROCESS-NAME,com.viu.pad
 PROCESS-NAME,com.viu.phone
 PROCESS-NAME,com.vuclip.viu
-PROCESS-NAME,com.hktve.viutv
+PROCESS-NAME,music
+PROCESS-NAME,tv
+PROCESS-NAME,tv.twitch.android.app
 ################## EOF ##################

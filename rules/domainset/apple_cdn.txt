@@ -1,7 +1,7 @@
 #########################################
 # Sukka's Ruleset - Apple CDN
-# Last Updated: 2026-11-30T09:44:06.044Z
-# Size: 160
+# Last Updated: 2026-12-17T15:29:00.748Z
+# Size: 159
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
 # GitHub: https://github.com/SukkaW/Surge
@@ -11,9 +11,8 @@
 # Data from:
 #  - https://github.com/felixonmars/dnsmasq-china-list
 #
-# $content-hash-v1$:y8Q26TImv79qAN_HMNKuZpOAxtK6vwohDf34XfYsmFY$
+# $content-hash-v1$:SQLIn2FYJb4EnDs-ZSNipzd02eGDJIXbIBFf2UGpu-s$
 #########################################
-7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 +.xp.apple.com
 +.cds.apple.com
 +.cl1.apple.com
