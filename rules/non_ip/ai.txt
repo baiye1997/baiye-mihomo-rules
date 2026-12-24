@@ -1,14 +1,14 @@
 #########################################
 # Sukka's Ruleset - AIGC Domains
-# Last Updated: 2026-12-17T15:29:00.414Z
-# Size: 59
+# Last Updated: 2026-12-23T11:20:44.882Z
+# Size: 60
 # License: AGPL 3.0
 # Homepage: https://ruleset.skk.moe
 # GitHub: https://github.com/SukkaW/Surge
 #
 # This file contains domains of OpenAI, Claude.
 #
-# $content-hash-v1$:HXenkrzHviSMhfVR5Y8FlngHjez3pnsdWY-xIJBBQjM$
+# $content-hash-v1$:rVqc9IWT2S68KrN6THByhKRbMdShsGD0FkLNBUNdrOs$
 #########################################
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,x.ai
@@ -62,6 +62,7 @@ DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
 DOMAIN,bridge.claudeusercontent.com
 DOMAIN,server.self-serve.windsurf.com
 DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,geminiweb-pa.clients6.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
